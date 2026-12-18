@@ -87,7 +87,7 @@
  window.addEventListener('online',()=>{if(session){dirty=true;flushBackup()}});
  client.auth.onAuthStateChange((event,next)=>{
   session=next;authUI();
-  if(session){initializedUser=null;setTimeout(()=>initializeUser(session),0)}
+  if(session){if(event==='INITIAL_SESSION'||event==='SIGNED_IN'){initializedUser=null;setTimeout(()=>initializeUser(session),0)}}
   else{initializedUser=null;initPromise=null;status('Signed out · saved on this device')}
  });
  client.auth.getSession().then(({data})=>{
