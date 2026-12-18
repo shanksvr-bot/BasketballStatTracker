@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const DB='basketball-tracker-local',STORE='data';let db, state={roster:[],games:[],activeGameId:null,selectedPlayerId:null,custom:new Set()};
+const DB='basketball-tracker-local',STORE='data';let db, state={roster:[],games:[],activeGameId:null,selectedPlayerId:null,custom:new Set()};\nwindow.getTrackerState=()=>state;window.replaceTrackerState=async data=>{state={...state,...data,custom:new Set()};if(db)await save();render()};
 const STAT_LABELS={fga:'FGA',fgm:'FGM','3fga':'3FGA','3fgm':'3FGM',fta:'FTA',ftm:'FTM',oreb:'OREB',dreb:'DREB',ast:'AST',stl:'STL',pf:'Fouls',to:'Turnovers'};
 const QUICK=[['2PT Made',{fga:1,fgm:1}],['2PT Missed',{fga:1}],['3PT Made',{fga:1,fgm:1,'3fga':1,'3fgm':1}],['3PT Missed',{fga:1,'3fga':1}],['FT Made',{fta:1,ftm:1}],['FT Missed',{fta:1}],['Off. rebound',{oreb:1}],['Def. rebound',{dreb:1}],['Assist',{ast:1}],['Steal',{stl:1}],['Foul',{pf:1}],['Turnover',{to:1}]];
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function save(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'app');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function save(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'app');tx.oncomplete=()=>{window.dispatchEvent(new Event('tracker-state-saved'));resolve()};tx.onerror=()=>reject(tx.error)})}
 function load(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get('app');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 const id=()=>crypto.randomUUID();const dateNow=()=>new Date().toISOString().slice(0,10);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
