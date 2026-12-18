@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Basketball Stat Tracker</title>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">TEAM PERFORMANCE</div><h1>Basketball <span>Tracker</span></h1></div><div id="connection" class="connection">● Offline ready</div></header>
+<main id="app">
+<section id="screen-games" class="screen active">
+<div class="section-heading"><div><p class="eyebrow">YOUR SEASON</p><h2>Games</h2></div><button class="primary" id="new-game">＋ New game</button></div>
+<div id="active-game-card"></div><div id="games-list" class="stack"></div>
+</section>
+<section id="screen-roster" class="screen">
+<div class="section-heading"><div><p class="eyebrow">MANAGE PLAYERS</p><h2>Team roster</h2></div></div>
+<form id="player-form" class="panel form-row"><input id="player-name" placeholder="Player name" required maxlength="40"><input id="player-number" type="number" placeholder="#" min="0" max="99" required><button class="primary">Add</button></form>
+<div id="roster-list" class="stack"></div>
+</section>
+<section id="screen-live" class="screen">
+<div class="live-score panel"><div><span class="eyebrow">YOUR TEAM</span><strong id="live-team-score">0</strong></div><div class="score-mid"><span id="live-period">Q1</span><small id="live-opponent">vs Opponent</small></div><div><span class="eyebrow">OPPONENT</span><strong id="live-away-score">—</strong></div></div>
+<div class="live-meta"><span id="live-game-title">Game</span><button class="text-button" id="finish-game">Finish game</button></div>
+<div class="live-layout"><div><h3>Tap a player</h3><div id="live-players" class="player-grid"></div></div>
+<div class="entry-area"><div class="selected-player panel"><div><span class="eyebrow">SELECTED PLAYER</span><h2 id="selected-player-name">Choose a player</h2></div><button id="undo" class="secondary" disabled>↶ Undo</button></div>
+<div id="quick-actions" class="quick-grid"></div>
+<div class="panel custom-panel"><div class="custom-head"><h3>Custom entry</h3><button class="text-button" id="clear-custom">Clear</button></div><div id="custom-options" class="custom-grid"></div><button class="primary full" id="add-custom" disabled>Add selected stats</button></div>
+</div></div>
+<div class="panel team-totals"><h3>Team totals</h3><div id="live-totals" class="stat-strip"></div></div>
+</section>
+<section id="screen-team" class="screen"><div class="section-heading"><div><p class="eyebrow">CURRENT GAME</p><h2>Team stats</h2></div></div><div id="team-stats-content"></div></section>
+<section id="screen-season" class="screen"><div class="section-heading"><div><p class="eyebrow">SEASON OVERVIEW</p><h2>Season</h2></div></div><div id="season-content"></div></section>
+</main>
+<nav class="bottom-nav">
+<button data-screen="games" class="nav-item active"><b>▣</b><span>Games</span></button>
+<button data-screen="roster" class="nav-item"><b>♟</b><span>Roster</span></button>
+<button data-screen="live" class="nav-item"><b>＋</b><span>Live</span></button>
+<button data-screen="team" class="nav-item"><b>▥</b><span>Team</span></button>
+<button data-screen="season" class="nav-item"><b>◷</b><span>Season</span></button>
+</nav>
+<dialog id="game-dialog"><form id="game-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">GAME SETUP</p><h2>New game</h2></div><button type="button" class="icon-button" id="close-dialog">✕</button></div>
+<label>Opponent/team name<input id="opponent" required placeholder="Opponent"></label>
+<div class="form-row"><label>Game date<input id="game-date" type="date" required></label><label>Location<select id="venue"><option value="home">Home</option><option value="away">Away</option></select></label></div>
+<label>Number of quarters<select id="quarters"><option>4</option><option>2</option><option>3</option><option>5</option><option>6</option><option>8</option></select></label>
+<div class="roster-picker"><h3>Players participating</h3><div id="game-player-picker"></div></div>
+<button class="primary full" type="submit">Create game</button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
