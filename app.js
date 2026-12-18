@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const DB='basketball-tracker-local',STORE='data';let db, state={roster:[],games:[],activeGameId:null,selectedPlayerId:null,custom:new Set()};\nwindow.trackerReady=new Promise(resolve=>window.addEventListener('tracker-ready',resolve,{once:true}));window.getTrackerState=()=>state;window.replaceTrackerState=async data=>{state={...state,...data,custom:new Set()};if(db)await save();render()};
+const DB='basketball-tracker-local',STORE='data';let db, state={roster:[],games:[],activeGameId:null,selectedPlayerId:null,custom:new Set()};
+window.trackerReady=new Promise(resolve=>window.addEventListener('tracker-ready',resolve,{once:true}));window.getTrackerState=()=>state;window.replaceTrackerState=async data=>{state={...state,...data,custom:new Set()};if(db)await save();render()};
 const STAT_LABELS={fga:'FGA',fgm:'FGM','3fga':'3FGA','3fgm':'3FGM',fta:'FTA',ftm:'FTM',oreb:'OREB',dreb:'DREB',ast:'AST',stl:'STL',pf:'Fouls',to:'Turnovers'};
 const QUICK=[['2PT Made',{fga:1,fgm:1}],['2PT Missed',{fga:1}],['3PT Made',{fga:1,fgm:1,'3fga':1,'3fgm':1}],['3PT Missed',{fga:1,'3fga':1}],['FT Made',{fta:1,ftm:1}],['FT Missed',{fta:1}],['Off. rebound',{oreb:1}],['Def. rebound',{dreb:1}],['Assist',{ast:1}],['Steal',{stl:1}],['Foul',{pf:1}],['Turnover',{to:1}]];
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
