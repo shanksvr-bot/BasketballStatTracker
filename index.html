@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#4CBB17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
 <title>Basketball Stat Tracker</title>
 </head>
@@ -16,7 +16,7 @@
 <section id="screen-roster" class="screen">
 <div class="section-heading"><div><p class="eyebrow">MANAGE PLAYERS</p><h2>Team roster</h2></div></div>
 <form id="player-form" class="panel form-row"><input id="player-name" placeholder="Player name" required maxlength="40"><input id="player-number" type="number" placeholder="#" min="0" max="99" required><button class="primary">Add</button></form>
-<div id="roster-list" class="stack"></div>
+<p class="muted roster-note">Players are saved automatically as you add them.</p><div id="roster-list" class="stack"></div>
 </section>
 <section id="screen-live" class="screen">
 <div class="live-score panel"><div><span class="eyebrow">YOUR TEAM</span><strong id="live-team-score">0</strong></div><div class="score-mid"><span id="live-period">Q1</span><small id="live-opponent">vs Opponent</small></div><div><span class="eyebrow">OPPONENT</span><strong id="live-away-score">—</strong></div></div>
@@ -42,7 +42,7 @@
 <label>Opponent/team name<input id="opponent" required placeholder="Opponent"></label>
 <div class="form-row"><label>Game date<input id="game-date" type="date" required></label><label>Location<select id="venue"><option value="home">Home</option><option value="away">Away</option></select></label></div>
 <label>Number of quarters<select id="quarters"><option>4</option><option>2</option><option>3</option><option>5</option><option>6</option><option>8</option></select></label>
-<div class="roster-picker"><h3>Players participating</h3><div id="game-player-picker"></div></div>
+<div class="roster-picker"><h3>Select players for this game</h3><div id="game-player-picker"></div></div>
 <button class="primary full" type="submit">Create game</button></form></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
