@@ -1,4 +1,4 @@
-const CACHE='basketball-tracker-v16';
+const CACHE='basketball-tracker-v17';
 const FILES=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
