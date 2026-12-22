@@ -1,5 +1,5 @@
-const CACHE='basketball-tracker-v21';
-const FILES=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
+const CACHE='basketball-tracker-v22';
+const FILES=['./','./index.html','./styles.css?v=22','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
