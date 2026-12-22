@@ -46,7 +46,7 @@ $('#undo').onclick=async()=>{const g=current(),p=state.selectedPlayerId;if(!g||!
 $('#finish-game').onclick=async()=>{const g=current();if(!g)return;const score=prompt('Enter the opponent’s final score:');if(score===null)return;if(score.trim()===''||!Number.isInteger(Number(score))||Number(score)<0){toast('Enter a valid final score');return}g.opponentScore=Number(score);g.status='final';state.reviewGameId=g.id;state.activeGameId=null;state.selectedPlayerId=null;await save();go('games');toast('Game saved')};
 
 
-$('.nav-item').forEach(b=>b.onclick=()=>{if(b.dataset.screen==='team')state.reviewGameId=null;go(b.dataset.screen)});
+$$('.nav-item').forEach(b=>b.onclick=()=>{if(b.dataset.screen==='team')state.reviewGameId=null;go(b.dataset.screen)});
 window.addEventListener('online',()=>$('#connection').textContent='● Online · saved on this device');
 window.addEventListener('offline',()=>$('#connection').textContent='● Offline · saved on this device');
 (async()=>{try{db=await openDB();const saved=await load();if(saved)state={...state,...saved};if(state.activeGameId&&!state.games.some(g=>g.id===state.activeGameId&&g.status==='live')){const previous=state.games.find(g=>g.id===state.activeGameId);if(previous?.status==='final')state.reviewGameId=previous.id;state.activeGameId=null;}if(state.reviewGameId&&!state.games.some(g=>g.id===state.reviewGameId))state.reviewGameId=null;$('#connection').textContent=navigator.onLine?'● Online · saved on this device':'● Offline · saved on this device';render();updateBackupStatus();window.dispatchEvent(new Event('tracker-ready'));if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){console.error(e);toast('Local storage could not be opened. Please use a current browser.')}})();
